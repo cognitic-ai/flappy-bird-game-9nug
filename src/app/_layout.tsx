@@ -48,6 +48,13 @@ function WebTabsLayout() {
         }}
       />
       <WebTabs.Screen
+        name="game"
+        options={{
+          title: "Game",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="sports-esports" />,
+        }}
+      />
+      <WebTabs.Screen
         name="info"
         options={{
           title: "Info",
@@ -68,6 +75,17 @@ function NativeTabsLayout() {
             ios: { sf: { default: "house", selected: "house.fill" } },
             default: {
               src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="home" />,
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="game">
+        <NativeTabs.Trigger.Label>Game</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: "gamecontroller" },
+            default: {
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="sports-esports" />,
             },
           })}
         />
